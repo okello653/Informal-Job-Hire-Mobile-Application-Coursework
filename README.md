@@ -65,6 +65,7 @@ The app provides separate experiences for workers, clients, and administrators, 
 ├── AdminManageJobsScreen.js      # Manage jobs
 ├── AdminReportScreen.js          # Platform reports
 ├── assets/                       # App icons and images
+├── backend/                      # PHP API endpoints and database connection
 ├── app.json                      # Expo configuration
 └── package.json                  # Dependencies and scripts
 ```
@@ -75,20 +76,20 @@ The app provides separate experiences for workers, clients, and administrators, 
 - Expo CLI (can be accessed through `npx expo`)
 - Android Studio with an emulator, or the Expo Go app
 - XAMPP or another PHP and MySQL server
-- A PHP REST API available at `jobs_api`
+- A PHP REST API in `C:\xampp\htdocs\Jobs\backend`
 
 ## Backend Configuration
 
-The screens use a PHP API folder named `jobs_api`. The web build connects to:
+The screens use the PHP API in the project's `backend` folder. The web build connects to:
 
 ```text
-http://localhost/jobs_api
+http://localhost/Jobs/backend
 ```
 
 Native builds currently use this LAN address:
 
 ```text
-http://10.34.140.50/jobs_api
+http://10.34.140.50/Jobs/backend
 ```
 
 Before running the app on a physical device or another network, update the `BASE_URL` value in each screen to match the computer hosting XAMPP. For example:
@@ -96,14 +97,14 @@ Before running the app on a physical device or another network, update the `BASE
 ```js
 const BASE_URL =
   Platform.OS === 'web'
-    ? 'http://localhost/jobs_api'
-    : 'http://YOUR_COMPUTER_LAN_IP/jobs_api';
+    ? 'http://localhost/Jobs/backend'
+    : 'http://YOUR_COMPUTER_LAN_IP/Jobs/backend';
 ```
 
 Place the PHP API in XAMPP's web directory, normally:
 
 ```text
-C:\xampp\htdocs\jobs_api
+C:\xampp\htdocs\Jobs\backend
 ```
 
 Ensure Apache and MySQL are running and that the API endpoints used by the app are configured.
@@ -168,6 +169,29 @@ admin_add_user.php
 admin_manage_data.php
 admin_delete_user.php
 ```
+
+## React Web Website
+
+A responsive React web application is available in the [`website/`](./website) folder.
+
+Install and start it with:
+
+```bash
+cd website
+npm install
+npm run dev
+```
+
+The web application connects to `http://localhost/Jobs/backend` and supports:
+
+- Worker and client registration and login
+- Role-based worker, client, and administrator dashboards
+- Job search and applications
+- Job posting, editing, and deletion
+- User and job administration
+- Platform reports
+
+Set `VITE_API_URL` in `website/.env` or copy `website/.env.example` to `website/.env` when the PHP API is hosted elsewhere.
 
 ## Platform Notes
 

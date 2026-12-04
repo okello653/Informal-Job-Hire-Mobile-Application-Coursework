@@ -7,7 +7,7 @@ import { Ionicons, MaterialCommunityIcons, MaterialIcons } from '@expo/vector-ic
 import { useFocusEffect } from '@react-navigation/native';
 
 // ✅ Universal API URL
-const BASE_URL = Platform.OS === 'web' ? 'http://localhost/jobs_api' : 'http://10.34.140.50/jobs_api';
+const BASE_URL = Platform.OS === 'web' ? 'http://localhost/Jobs/backend' : 'http://10.34.140.50/Jobs/backend';
 const GET_URL    = `${BASE_URL}/get_job.php`;
 const DELETE_URL = `${BASE_URL}/delete_job.php`;
 const APPS_URL   = `${BASE_URL}/get_applications.php`;

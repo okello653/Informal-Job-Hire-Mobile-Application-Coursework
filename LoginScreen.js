@@ -16,8 +16,8 @@ import { Ionicons, MaterialIcons } from '@expo/vector-icons';
 
 // ✅ Universal API URL (Update IP if it changes)
 const BASE_URL = Platform.OS === 'web' 
-  ? 'http://localhost/jobs_api' 
-  : 'http://10.34.140.50/jobs_api'; 
+  ? 'http://localhost/Jobs/backend' 
+  : 'http://10.34.140.50/Jobs/backend'; 
 
 const API_URL = `${BASE_URL}/login.php`;
 

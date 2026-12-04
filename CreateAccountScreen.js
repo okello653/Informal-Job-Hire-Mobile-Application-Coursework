@@ -16,8 +16,8 @@ import { Ionicons, MaterialCommunityIcons, FontAwesome5 } from '@expo/vector-ico
 
 // ✅ Universal API URL
 const BASE_URL = Platform.OS === 'web' 
-  ? 'http://localhost/jobs_api' 
-  : 'http://10.34.140.50/jobs_api';
+  ? 'http://localhost/Jobs/backend' 
+  : 'http://10.34.140.50/Jobs/backend';
 
 const API_URL = `${BASE_URL}/register.php`;
 

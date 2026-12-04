@@ -3,7 +3,7 @@ import { StyleSheet, Text, View, TextInput, TouchableOpacity, SafeAreaView, Scro
 import { Ionicons } from '@expo/vector-icons';
 
 // ✅ Universal API URL
-const BASE_URL = Platform.OS === 'web' ? 'http://localhost/jobs_api' : 'http://10.34.140.50/jobs_api';
+const BASE_URL = Platform.OS === 'web' ? 'http://localhost/Jobs/backend' : 'http://10.34.140.50/Jobs/backend';
 const API_URL = `${BASE_URL}/admin_add_user.php`;
 
 export default function AdminAddUserScreen({ navigation }) {
